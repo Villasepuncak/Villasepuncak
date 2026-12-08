@@ -81,6 +81,7 @@
       'misc.close': 'Tutup',
       'wa.hello': 'Halo Villa Sepuncak 👋', 'wa.check': 'Saya mau cek ketersediaan villa berikut:',
       'wa.check_many': 'Saya mau cek ketersediaan {n} villa berikut:', 'wa.night': 'malam',
+      'wa.nights_label': 'Malam', 'wa.nights_one': '1 malam', 'wa.nights_many': '{n} malam',
       'wa.guests': 'Jumlah tamu', 'wa.people': 'orang', 'wa.closing': 'Mohon dibantu cek ketersediaannya ya kak 🙏',
       'wa.general': 'Halo Villa Sepuncak 👋\nSaya mau tanya-tanya soal sewa villa.',
       'wa.help': 'Saya minta dibantu carikan villa dengan kriteria berikut:', 'wa.budget': 'Budget per malam',
@@ -155,7 +156,8 @@
       'misc.error': 'Couldn\'t load the villas. Please check your internet connection.', 'misc.retry': 'Try again',
       'misc.close': 'Close',
       'wa.hello': 'Hello Villa Sepuncak 👋', 'wa.check': 'I would like to check the availability of this villa:',
-      'wa.check_many': 'I would like to check the availability of these {n} villas:', 'wa.night': 'night(s)',
+      'wa.check_many': 'I would like to check the availability of these {n} villas:', 'wa.night': 'night',
+      'wa.nights_label': 'Nights', 'wa.nights_one': '1 night', 'wa.nights_many': '{n} nights',
       'wa.guests': 'Guests', 'wa.people': 'people', 'wa.closing': 'Could you please check availability for me? Thank you 🙏',
       'wa.general': 'Hello Villa Sepuncak 👋\nI have a question about renting a villa.',
       'wa.help': 'Could you help me find a villa with these requirements?', 'wa.budget': 'Budget per night',
@@ -471,8 +473,52 @@
     });
   }
 
-  /* ---------- hero slideshow ---------- */
-  var hero = { key: '', slides: [], idx: 0, timer: null, ms: 6500, t0: performance.now(), visible: true };
+  /* ---------- hero slideshow ----------
+   * Slow "Ken Burns" zoom is driven by the Web Animations API, so it keeps
+   * moving while a photo fades out (no snapping). Each photo has a fixed zoom
+   * direction (data-kb). The new photo fades in ON TOP of the old one, which
+   * stays fully visible underneath until the fade is done (no dark dip). */
+  var KB_MS = 12000, FADE_MS = 1600;
+  var KB = {
+    in: [{ transform: 'scale(1.14) translate3d(0, 1.6%, 0)' }, { transform: 'scale(1.02) translate3d(0, 0, 0)' }],
+    out: [{ transform: 'scale(1.02) translate3d(1.4%, 0, 0)' }, { transform: 'scale(1.14) translate3d(-1.4%, -1%, 0)' }],
+  };
+  var hero = { key: '', slides: [], idx: 0, shown: null, timer: null, ms: 6500, visible: true };
+
+  function kenBurns(slide, fromMs) {
+    if (slide._kb) { slide._kb.cancel(); slide._kb = null; }
+    if (VS.reducedMotion() || !slide.animate) return;
+    slide._kb = slide.animate(KB[slide.dataset.kb] || KB.in, { duration: KB_MS, easing: 'linear', fill: 'both' });
+    if (fromMs) slide._kb.currentTime = fromMs;
+  }
+
+  function imgReady(img) {
+    if (img.complete && img.naturalWidth) return Promise.resolve();
+    var p = img.decode ? img.decode() : new Promise(function (res, rej) { img.onload = res; img.onerror = rej; });
+    return p.catch(function () {});
+  }
+
+  /** fade `next` in over the photo that is showing now */
+  function activate(next, kbFrom) {
+    var prev = hero.shown;
+    if (prev === next) return;
+    clearTimeout(next._cleanup);
+    next.classList.remove('is-active', 'is-prev');
+    kenBurns(next, kbFrom);
+    void next.offsetWidth; // start the fade from opacity 0
+    next.classList.add('is-active');
+    hero.shown = next;
+    if (prev) {
+      clearTimeout(prev._cleanup);
+      prev.classList.remove('is-active');
+      prev.classList.add('is-prev'); // stays visible underneath and keeps moving
+      prev._cleanup = setTimeout(function () {
+        prev.classList.remove('is-prev');
+        if (prev._kb) { prev._kb.cancel(); prev._kb = null; }
+        if (prev._drop) prev.remove();
+      }, FADE_MS + 200);
+    }
+  }
 
   function setupHero(urls) {
     var media = $('#heroMedia');
@@ -486,19 +532,24 @@
     first.className = 'hero__slide';
     first.alt = '';
     first.decoding = 'async';
+    first.dataset.kb = 'in';
     first.src = urls[0];
     var go = function () {
-      var olds = $$('.hero__slide', media);
-      // continue the Ken Burns motion where the placeholder currently is, so the swap is seamless
-      first.style.animationDelay = -((performance.now() - hero.t0) / 1000) + 's';
+      var current = hero.shown;
+      $$('.hero__slide', media).forEach(function (o) {
+        o._drop = true;
+        if (o !== current && !o.classList.contains('is-prev')) o.remove();
+      });
       media.appendChild(first);
-      void first.offsetWidth;
-      first.classList.add('is-active');
-      olds.forEach(function (o) { o.classList.remove('is-active'); setTimeout(function () { o.remove(); }, 1800); });
+      // continue the zoom exactly where the photo on screen is, so swapping the
+      // built-in placeholder for the same uploaded photo is invisible
+      var t = current && current._kb && current.dataset.kb === 'in' ? current._kb.currentTime : 0;
+      activate(first, t);
       hero.slides = [first];
       for (var i = 1; i < urls.length; i++) {
         var im = d.createElement('img');
         im.className = 'hero__slide'; im.alt = ''; im.decoding = 'async';
+        im.dataset.kb = i % 2 ? 'out' : 'in';
         im.dataset.src = urls[i];
         media.appendChild(im);
         hero.slides.push(im);
@@ -508,7 +559,7 @@
       preloadSlide(1);
       startHero();
     };
-    if (first.decode) first.decode().then(go, go); else first.onload = go;
+    imgReady(first).then(function () { if (first.naturalWidth) go(); });
   }
 
   function preloadSlide(i) {
@@ -531,20 +582,30 @@
     i = (i + n) % n;
     if (i === hero.idx) return;
     preloadSlide(i);
-    var prev = hero.slides[hero.idx], next = hero.slides[i];
-    next.style.animationDelay = '';
-    next.classList.remove('is-active');
-    void next.offsetWidth;
-    next.classList.add('is-active');
-    prev.classList.remove('is-active');
+    var next = hero.slides[i];
     hero.idx = i;
-    preloadSlide(i + 1 < n ? i + 1 : 0);
-    $$('.hero__dot').forEach(function (dot, k) {
-      dot.classList.remove('is-active');
-      dot.classList.toggle('is-done', k < i);
-      if (k === i) { void dot.offsetWidth; dot.classList.add('is-active'); }
+    preloadSlide((i + 1) % n);
+    // only fade in once the photo is fully loaded, otherwise it would flash blank
+    imgReady(next).then(function () {
+      if (hero.slides[hero.idx] !== next || !next.naturalWidth) return;
+      activate(next);
+      $$('.hero__dot').forEach(function (dot, k) {
+        dot.classList.remove('is-active');
+        dot.classList.toggle('is-done', k < i);
+        if (k === i) { void dot.offsetWidth; dot.classList.add('is-active'); }
+      });
     });
   }
+
+  /* the built-in placeholder photo starts its slow zoom right away */
+  (function initHeroPlaceholder() {
+    var ph = $('#heroMedia .hero__slide');
+    if (!ph) return;
+    ph.dataset.kb = 'in';
+    hero.slides = [ph];
+    hero.shown = ph;
+    kenBurns(ph);
+  })();
 
   function startHero() {
     clearInterval(hero.timer);
@@ -1564,7 +1625,8 @@
     if (ci) {
       var co = VS.addDays(ci, trip.nights);
       L.push('📅 Check-in: ' + VS.fmtDate(ci, S.lang));
-      L.push('📅 Check-out: ' + VS.fmtDate(co, S.lang) + ' (' + trip.nights + ' ' + t('wa.night') + ')');
+      L.push('📅 Check-out: ' + VS.fmtDate(co, S.lang));
+      L.push('🌙 ' + t('wa.nights_label') + ': ' + t(trip.nights === 1 ? 'wa.nights_one' : 'wa.nights_many', { n: trip.nights }));
     } else {
       L.push('📅 ' + t('wa.no_date'));
     }
