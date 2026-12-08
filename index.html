@@ -1,329 +1,487 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Villasepuncak - Premium Vacation Rentals</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Villa Sepuncak — Sewa Villa Terbaik di Puncak, Bogor</title>
+  <meta name="description" content="Sewa villa di Puncak, Cisarua &amp; Bogor dengan kolam renang pribadi, karaoke, dan pemandangan gunung. Lebih dari 150 villa untuk keluarga &amp; rombongan. Booking mudah via WhatsApp.">
+  <meta name="theme-color" content="#0B1C34">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Villa Sepuncak">
+  <meta property="og:title" content="Villa Sepuncak — Sewa Villa Terbaik di Puncak">
+  <meta property="og:description" content="Villa dengan kolam renang pribadi &amp; pemandangan gunung di Puncak, Bogor. Booking mudah via WhatsApp.">
+  <meta property="og:image" content="https://icwwtbkxfxiejgbzvtzo.supabase.co/storage/v1/object/public/site/og/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://icwwtbkxfxiejgbzvtzo.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.add('js');
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var l = q === 'en' || q === 'id' ? q : JSON.parse(localStorage.getItem('vs_lang') || 'null');
+        if (l === 'en') { h.lang = 'en'; h.classList.add('lang-en'); }
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/site.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Villa Sepuncak",
+    "description": "Sewa villa di kawasan Puncak, Cisarua & Bogor untuk keluarga dan rombongan.",
+    "image": "https://icwwtbkxfxiejgbzvtzo.supabase.co/storage/v1/object/public/site/og/og-image.jpg",
+    "telephone": "+6283185294060",
+    "email": "villasepuncak@gmail.com",
+    "areaServed": "Puncak, Cisarua, Bogor, Jawa Barat",
+    "address": { "@type": "PostalAddress", "addressLocality": "Cisarua", "addressRegion": "Jawa Barat", "addressCountry": "ID" },
+    "sameAs": ["https://www.instagram.com/villasepuncak/", "https://www.tiktok.com/@villasepuncak"]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip" href="#villas" data-i18n="a11y.skip">Langsung ke daftar villa</a>
 
-
-    <header>
-        <div class="logo">
-            <img src="villasepuncak.webp" alt="Villasepuncak Logo"
-                style="height: 75px; vertical-align: middle; margin-right: 2px;">
-            Villasepuncak
+  <!-- ================= HEADER ================= -->
+  <header class="hdr" id="hdr">
+    <div class="hdr__in">
+      <a class="brand" href="#top" aria-label="Villa Sepuncak">
+        <img class="brand__logo" id="brandLogo" src="assets/img/logo-192.webp" width="42" height="42" alt="">
+        <span class="brand__name">Villa <b>Sepuncak</b></span>
+      </a>
+      <nav class="hdr__nav" aria-label="Menu">
+        <a href="#villas" data-i18n="nav.villas">Villa</a>
+        <a href="#how" data-i18n="nav.how">Cara Booking</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" data-i18n="nav.contact">Kontak</a>
+      </nav>
+      <div class="hdr__act">
+        <div class="lang" role="group" aria-label="Bahasa / Language">
+          <span class="lang__pill" aria-hidden="true"></span>
+          <button type="button" data-lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
         </div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#featured">Unggulan</a></li>
-                <li><a href="#villas">Villas</a></li>
-                <li><a href="#booking">Ayo Sewa</a></li>
-            </ul>
-        </nav>
-        <div class="header-actions">
-            <button class="mobile-menu-btn" aria-label="Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="fav-cart-btn" tabindex="0" aria-label="Favorites">
-                <i class="fas fa-heart"></i>
-                <span class="fav-count">0</span>
-            </div>
+        <button type="button" class="iconbtn hdr__fav" id="favOpen" aria-label="Favorit" data-i18n-aria="fav.title">
+          <svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>
+          <span class="count" id="favCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero" aria-label="Villa Sepuncak">
+      <div class="hero__media" id="heroMedia">
+        <img class="hero__slide is-active" src="assets/img/hero.webp" alt="" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__content" id="heroContent">
+        <p class="hero__eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span data-site="hero_tagline">Lebih dari 150 villa pilihan menanti Anda</span></p>
+        <h1 class="hero__title" id="heroTitle" data-site="hero_title">Liburan Lebih Indah Bersama Villa Sepuncak</h1>
+        <p class="hero__sub" data-site="hero_subtitle">Temukan villa terbaik di kawasan Puncak dan ciptakan kenangan tak terlupakan bersama keluarga &amp; sahabat.</p>
+        <div class="hero__cta">
+          <a class="btn btn--light btn--lg" href="#villas">
+            <span data-i18n="hero.browse">Lihat Villa</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-arrow-d"/></svg>
+          </a>
+          <a class="btn btn--glass btn--lg" href="#" data-wa="general" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span data-i18n="hero.ask">Tanya Admin</span>
+          </a>
         </div>
-    </header>
+        <ul class="hero__trust" id="heroTrust">
+          <li><b data-site="villa_count">150+</b><span data-i18n="hero.t_villas">Villa pilihan</span></li>
+          <li id="trustRating" hidden><b><span></span><svg class="ic" aria-hidden="true"><use href="#i-star-f"/></svg></b><span data-i18n="hero.t_rating">Rating rata-rata</span></li>
+          <li id="trustGuests" hidden><b></b><span data-i18n="hero.t_guests">Tamu per villa</span></li>
+        </ul>
+      </div>
 
-
-
-
-    <!-- Website intro section -->
-    <section class="intro-section">
-        <div class="intro-images" id="introImages"></div>
-
-        <div class="intro-overlay"></div>
-
-        <div class="intro-content">
-            <h1 class="intro-headline">Liburan Nya Lebih Indah Bersama Villa Sepuncak</h1>
-            <p class="intro-subhead">Temukan villa mewah dan ciptakan kenangan tak terlupakan.</p>
-            <p class="intro-cta">Lebih dari 150 vila mewah menanti Anda</p>
-
-            <button id="scroll-note-btn" class="scroll-note-btn">Catatan</button>
-            <div id="scroll-note-box" class="scroll-note-box">Pertama-tama kita harus memeriksa ketersediaan penawaran
-                yang diminta, baru kemudian kita dapat mengonfirmasi reservasi.</div>
-
-        </div>
-
-        <!-- New Scroll Hint -->
-        <div class="scroll-hint" id="scrollHint">
-            <span class="scroll-text">Lihatlah Villa Terbaik</span>
-            <div class="scroll-arrow"></div>
-        </div>
+      <div class="hero__dots" id="heroDots" aria-hidden="true"></div>
+      <a class="hero__scroll" href="#why" aria-label="Scroll"><span></span></a>
+      <svg class="ridge ridge--hero" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 90V62l90-18 80 14 120-40 110 30 90-16 130 36 110-30 120 22 140-44 120 34 110-22 110 20 110-26V90Z"/>
+      </svg>
     </section>
 
-
-
-
-
-    <section id="featured" class="featured-section">
-
-        <h2 class="section-title">Vila Paling Banyak Dipesan Bulan Ini</h2>
-
-        <div class="featured-villa">
-            <!-- Dynamically filled by JavaScript -->
+    <!-- ================= WHY ================= -->
+    <section class="sec why" id="why">
+      <div class="wrap">
+        <header class="sec__head" data-reveal>
+          <p class="eyebrow" data-i18n="why.eyebrow">Kenapa Villa Sepuncak</p>
+          <h2 class="sec__title" data-i18n="why.title">Liburan tenang, booking gampang</h2>
+        </header>
+        <div class="why__grid">
+          <article class="why__item" data-reveal style="--i:0">
+            <span class="why__ic"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span>
+            <h3 data-i18n="why.1t">150+ villa pilihan</h3>
+            <p data-i18n="why.1d">Dari villa keluarga sampai villa besar untuk rombongan.</p>
+          </article>
+          <article class="why__item" data-reveal style="--i:1">
+            <span class="why__ic"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span>
+            <h3 data-i18n="why.2t">Booking via WhatsApp</h3>
+            <p data-i18n="why.2d">Pilih villa, kirim tanggal, admin langsung bantu.</p>
+          </article>
+          <article class="why__item" data-reveal style="--i:2">
+            <span class="why__ic"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <h3 data-i18n="why.3t">Harga jelas</h3>
+            <p data-i18n="why.3d">Harga per malam tercantum di setiap villa.</p>
+          </article>
+          <article class="why__item" data-reveal style="--i:3">
+            <span class="why__ic"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg></span>
+            <h3 data-i18n="why.4t">Lokasi strategis</h3>
+            <p data-i18n="why.4d">Cisarua, Megamendung &amp; sekitarnya — sejuk dan mudah dijangkau.</p>
+          </article>
         </div>
-
+      </div>
     </section>
 
-
-
-
-
-
-
-
-    <section id="villas" class="villas-section">
-
-
-
-        <h2 class="section-title">Pilih Villa Terbaik Anda</h2>
-
-        <div class="filter-controls">
-
-
-            <div class="filter-group">
-                <label for="sort-by">Urutkan Berdasarkan:</label>
-                <select id="sort-by">
-                    <option value="price-asc">Harga (Rendah ke Tinggi)</option>
-                    <option value="price-desc">Harga (Tinggi ke Rendah)</option>
-                    <option value="rating">Peringkat</option>
-                    <option value="popularity">Paling Banyak Disewa</option>
-                </select>
-            </div>
-
-            <div class="filter-group">
-                <label for="filter-by">Filter Berdasarkan:</label>
-                <select id="filter-by">
-                    <option value="all">Semua Villas</option>
-                    <option value="pool">Kolam Renang Pribadi</option>
-                    <option value="resort">Di Dalam Resor</option>
-                    <option value="outside">Resor Luar</option>
-                </select>
-            </div>
-        </div>
-
-
-
-        <div class="villas-grid">
-            <!-- Dynamically filled by JavaScript -->
-        </div>
-
-
-
-        <div class="villas-scroll-indicator">
-            <div class="villas-scroll-indicator-bar"></div>
-        </div>
-
-
+    <!-- ================= FEATURED ================= -->
+    <section class="sec featured" id="featured">
+      <div class="wrap">
+        <header class="sec__head sec__head--row" data-reveal>
+          <div>
+            <p class="eyebrow" data-i18n="feat.eyebrow">Paling diminati</p>
+            <h2 class="sec__title" data-i18n="feat.title">Villa Pilihan</h2>
+          </div>
+          <div class="carnav">
+            <button type="button" class="iconbtn iconbtn--line" data-scroll="#featuredTrack" data-dir="-1" aria-label="Sebelumnya"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+            <button type="button" class="iconbtn iconbtn--line" data-scroll="#featuredTrack" data-dir="1" aria-label="Berikutnya"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </header>
+      </div>
+      <div class="hscroll hscroll--feat" id="featuredTrack">
+        <div class="fcard sk-card"><div class="sk"></div></div>
+        <div class="fcard sk-card"><div class="sk"></div></div>
+      </div>
     </section>
 
+    <!-- ================= ALL VILLAS ================= -->
+    <section class="sec villas" id="villas">
+      <div class="wrap">
+        <header class="sec__head" data-reveal>
+          <p class="eyebrow" data-i18n="list.eyebrow">Jelajahi</p>
+          <h2 class="sec__title" data-i18n="list.title">Temukan Villa Anda</h2>
+        </header>
+        <div class="recent" id="recentWrap" hidden>
+          <h3 class="mini-title"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="recent.title">Terakhir dilihat</span></h3>
+          <div class="hscroll hscroll--mini hscroll--flush" id="recentTrack"></div>
+        </div>
+      </div>
 
+      <div class="fbar" id="fbar">
+        <div class="wrap fbar__in">
+          <label class="search">
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cari nama villa, lokasi, fasilitas…" data-i18n-ph="list.search" aria-label="Cari villa">
+            <button type="button" class="search__clear" id="qClear" aria-label="Hapus" hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </label>
+          <button type="button" class="btn btn--outline fbar__btn" id="filterOpen" aria-haspopup="dialog">
+            <svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>
+            <span class="fbar__lbl" data-i18n="list.filter">Filter</span>
+            <span class="count count--inline" id="filterCount" hidden>0</span>
+          </button>
+        </div>
+        <div class="chips-row" id="quickChips" role="group" aria-label="Filter cepat"></div>
+      </div>
 
+      <div class="wrap">
+        <div class="list-meta">
+          <p id="resultCount" aria-live="polite">&nbsp;</p>
+          <button type="button" class="sortbtn" id="sortBtn"><span id="sortLabel"></span><svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+        </div>
+        <div class="grid" id="grid">
+          <div class="vcard sk-card"><div class="vcard__media sk"></div><div class="vcard__body"><div class="sk sk-line"></div><div class="sk sk-line sk-line--s"></div></div></div>
+          <div class="vcard sk-card"><div class="vcard__media sk"></div><div class="vcard__body"><div class="sk sk-line"></div><div class="sk sk-line sk-line--s"></div></div></div>
+          <div class="vcard sk-card"><div class="vcard__media sk"></div><div class="vcard__body"><div class="sk sk-line"></div><div class="sk sk-line sk-line--s"></div></div></div>
+        </div>
+        <div class="empty" id="empty" hidden>
+          <div class="empty__ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></div>
+          <h3 data-i18n="list.empty">Villa tidak ditemukan</h3>
+          <p data-i18n="list.empty_hint">Coba ubah kata kunci atau filter. Atau minta admin carikan villa untuk Anda.</p>
+          <div class="empty__act">
+            <button type="button" class="btn btn--outline" id="emptyReset" data-i18n="list.reset">Reset filter</button>
+            <a class="btn btn--navy" href="#help" data-i18n="list.ask_help">Bantu carikan</a>
+          </div>
+        </div>
+        <div class="loaderr" id="loadError" hidden>
+          <p data-i18n="misc.error">Gagal memuat data villa. Periksa koneksi internet Anda.</p>
+          <button type="button" class="btn btn--navy" id="retryLoad" data-i18n="misc.retry">Coba lagi</button>
+        </div>
+      </div>
+    </section>
 
+    <!-- ================= HOW TO BOOK ================= -->
+    <section class="sec how" id="how">
+      <div class="wrap">
+        <header class="sec__head" data-reveal>
+          <p class="eyebrow" data-i18n="how.eyebrow">Mudah &amp; cepat</p>
+          <h2 class="sec__title" data-i18n="how.title">Cara Booking</h2>
+          <p class="sec__sub" data-site="booking_note">Kami cek ketersediaan villa terlebih dahulu, lalu mengonfirmasi reservasi Anda.</p>
+        </header>
+        <ol class="steps" id="steps">
+          <li class="step" data-reveal style="--i:0"><span class="step__n">1</span><div><h3 data-i18n="how.1t">Pilih villa favorit</h3><p data-i18n="how.1d">Jelajahi villa, simpan favorit, dan bandingkan.</p></div></li>
+          <li class="step" data-reveal style="--i:1"><span class="step__n">2</span><div><h3 data-i18n="how.2t">Kirim tanggal via WhatsApp</h3><p data-i18n="how.2d">Pesan otomatis berisi detail villa &amp; tanggal menginap.</p></div></li>
+          <li class="step" data-reveal style="--i:2"><span class="step__n">3</span><div><h3 data-i18n="how.3t">Admin cek ketersediaan</h3><p data-i18n="how.3d">Kami pastikan villa tersedia di tanggal pilihan Anda.</p></div></li>
+          <li class="step" data-reveal style="--i:3"><span class="step__n">4</span><div><h3 data-i18n="how.4t">Bayar DP &amp; siap liburan</h3><p data-i18n="how.4d">Villa dikunci untuk Anda setelah DP diterima.</p></div></li>
+        </ol>
+        <div class="terms" id="termsBox" data-reveal hidden>
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="detail.terms">Ketentuan Booking</span></h3>
+          <ul class="terms__list" id="termsList"></ul>
+        </div>
+      </div>
+    </section>
 
-    <section id="booking" class="booking-section">
+    <!-- ================= HELP ME FIND ================= -->
+    <section class="sec help" id="help">
+      <div class="wrap help__in">
+        <div class="help__copy" data-reveal>
+          <p class="eyebrow" data-i18n="help.eyebrow">Butuh bantuan?</p>
+          <h2 class="sec__title" data-i18n="help.title">Bantu Carikan Villa</h2>
+          <p class="sec__sub" data-i18n="help.sub">Belum menemukan yang cocok? Ceritakan kebutuhan Anda — admin kami carikan dari 150+ villa di Puncak.</p>
+          <ul class="help__points">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="help.p1">Gratis, tanpa biaya tambahan</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="help.p2">Rekomendasi sesuai budget &amp; jumlah tamu</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="help.p3">Langsung terhubung ke admin via WhatsApp</span></li>
+          </ul>
+        </div>
 
-        <h2 class="section-title">Sewa Penginapan Anda</h2>
-
-
-        <form id="booking-form">
-            <div class="form-row">
-
-                <div class="form-group form-row">
-                    <div class="icon-input">
-                        <label for="check-in"><i class="fas fa-calendar-alt input-icon"></i>Check In:</label>
-                        <input type="text" id="check-in" placeholder="check-in">
-                    </div>
-                    <div class="icon-input">
-                        <label for="total-nights-input-id"><i class="fas fa-moon input-icon"></i> Total Malam:</label>
-                        <input type="number" id="total-nights-input-id" placeholder="Total Malam" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="check-out">Check Out:</label>
-                    <span id="check-out" style="margin-right: 10px;">-</span>
-                </div>
+        <form class="card help__form" id="helpForm" data-reveal="zoom" novalidate>
+          <label class="field">
+            <span data-i18n="book.checkin">Tanggal check-in</span>
+            <input class="input" type="date" name="checkin" id="helpCheckin">
+          </label>
+          <div class="field-row">
+            <div class="field">
+              <span data-i18n="book.nights">Jumlah malam</span>
+              <div class="stepper" data-stepper data-min="1" data-max="30">
+                <button type="button" data-step="-1" aria-label="-"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <input type="number" inputmode="numeric" name="nights" value="1" min="1" max="30" aria-label="Malam">
+                <button type="button" data-step="1" aria-label="+"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
             </div>
-
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="adults">Dewasa:</label>
-                    <input type="number" id="adults" min="1" value="2" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="children">Anak:</label>
-                    <input type="number" id="children" min="0" value="0">
-                </div>
+            <div class="field">
+              <span data-i18n="book.guests">Jumlah tamu</span>
+              <div class="stepper" data-stepper data-min="0" data-max="500" data-smart>
+                <button type="button" data-step="-1" aria-label="-"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <input type="number" inputmode="numeric" name="guests" value="" min="0" max="500" placeholder="—" aria-label="Tamu">
+                <button type="button" data-step="1" aria-label="+"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
             </div>
-
-            <div id="children-ages-container" class="form-group">
-                <!-- Dynamically filled when children > 0 -->
-            </div>
-
-            <div class="form-group">
-                <label for="notes">Permintaan Tambahan:</label>
-                <textarea id="notes" rows="3"></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn">Kirim Permintaan Sewaan</button>
+          </div>
+          <div class="field">
+            <span data-i18n="help.budget">Budget per malam</span>
+            <div class="chips chips--wrap" data-single="budget" id="helpBudget"></div>
+          </div>
+          <div class="field">
+            <span data-i18n="help.prefs">Yang Anda cari</span>
+            <div class="chips chips--wrap" data-multi="prefs" id="helpPrefs"></div>
+          </div>
+          <label class="field">
+            <span data-i18n="help.notes">Catatan tambahan</span>
+            <textarea class="input" name="notes" rows="3" placeholder="Contoh: acara keluarga, dekat Taman Safari…" data-i18n-ph="help.notes_ph"></textarea>
+          </label>
+          <button type="submit" class="btn btn--wa btn--lg btn--block btn--shine">
+            <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span data-i18n="help.submit">Kirim Permintaan</span>
+          </button>
         </form>
+      </div>
     </section>
 
+    <!-- ================= FAQ ================= -->
+    <section class="sec faq" id="faq" hidden>
+      <div class="wrap wrap--narrow">
+        <header class="sec__head sec__head--center" data-reveal>
+          <p class="eyebrow" data-i18n="faq.eyebrow">Ada pertanyaan?</p>
+          <h2 class="sec__title" data-i18n="faq.title">Pertanyaan Umum</h2>
+        </header>
+        <div class="faq__list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
 
-
-
-    <div class="modal" id="villa-modal">
-        <div class="modal-content">
-            <button class="close-modal">&times;</button>
-            <div class="modal-body">
-                <!-- Filled by JavaScript -->
-            </div>
+  <!-- ================= FOOTER ================= -->
+  <footer class="ftr" id="contact">
+    <svg class="ridge ridge--ftr" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 90V58l110-28 100 20 130-42 120 36 100-18 140 40 100-26 130 24 120-40 140 30 120-24 130 26V90Z"/>
+    </svg>
+    <div class="wrap ftr__grid">
+      <div class="ftr__brand">
+        <div class="brand brand--ftr">
+          <img class="brand__logo" id="ftrLogo" src="assets/img/logo-192.webp" width="52" height="52" alt="Villa Sepuncak">
+          <span class="brand__name">Villa <b>Sepuncak</b></span>
         </div>
+        <p data-i18n="ftr.about">Sewa villa terbaik di kawasan Puncak, Bogor — untuk liburan keluarga, rombongan, dan acara spesial.</p>
+      </div>
+      <div>
+        <h3 data-i18n="ftr.contact">Kontak</h3>
+        <ul class="ftr__list" id="ftrContact"></ul>
+      </div>
+      <div>
+        <h3 data-i18n="ftr.follow">Ikuti Kami</h3>
+        <div class="socials" id="ftrSocial"></div>
+        <a class="btn btn--wa ftr__cta" href="#" data-wa="general" target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span data-i18n="fab.chat">Chat Admin</span>
+        </a>
+      </div>
     </div>
-
-    <!-- Fullscreen Image Viewer -->
-    <div class="fullscreen-viewer" id="fullscreen-viewer">
-        <button class="close-fullscreen">&times;</button>
-        <button class="nav-btn prev-btn">&larr;</button>
-        <div class="fullscreen-content">
-            <img src="" alt="" id="fullscreen-image">
-            <div class="image-counter">
-                <span id="current-image">1</span> / <span id="total-images">1</span>
-            </div>
-        </div>
-        <button class="nav-btn next-btn">&rarr;</button>
+    <div class="wrap ftr__bottom">
+      <span>&copy; <span id="year">2026</span> Villa Sepuncak. <span data-i18n="ftr.rights">Hak cipta dilindungi.</span></span>
     </div>
+  </footer>
 
-    <div class="modal" id="fav-modal">
-
-        <div class="modal-content">
-            <button class="close-modal">&times;</button>
-
-            <h2 class="section-title">Vila Favorit Anda</h2>
-
-            <div class="fav-villas-list">
-                <!-- Filled by JavaScript -->
-            </div>
-
-            <button class="whatsapp-all-btn">Kirim Semua Di WhatsApp</button>
-
-        </div>
-    </div>
-
-    <div class="modal" id="whatsapp-booking-modal">
-        <div class="modal-content">
-            <button class="close-modal btn-cancel">&times;</button>
-            <div class="modal-body">
-                <h2 class="section-title">Request Villa Information</h2>
-                <form id="whatsapp-booking-form">
-                    <div class="form-group">
-                        <label for="whatsapp-check-in">
-                            <i class="fas fa-calendar-alt"></i> Check-In Date:
-                        </label>
-                        <input type="text" id="whatsapp-check-in" placeholder="Select check-in date" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="whatsapp-check-out">
-                            <i class="fas fa-calendar-alt"></i> Check-Out Date:
-                        </label>
-                        <input type="text" id="whatsapp-check-out" placeholder="Select check-out date" required>
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" class="submit-btn">Submit</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-
-
-
-
-
-
-
-
-
-    <a href="https://wa.me/+6283185294060" class="whatsapp-button" target="_blank">
-        <div class="whatsapp-icon pulse">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path
-                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-            </svg>
-        </div>
-        <span class="whatsapp-text">WA</span>
+  <!-- ================= FLOATING ACTIONS ================= -->
+  <div class="fabs" id="fabs">
+    <button type="button" class="fab fab--top" id="toTop" aria-label="Kembali ke atas"><svg class="ic" aria-hidden="true"><use href="#i-arrow-u"/></svg></button>
+    <a class="fab fab--wa" id="fabWa" href="#" data-wa="general" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+      <span class="fab__label" data-i18n="fab.chat">Chat Admin</span>
     </a>
+  </div>
 
+  <!-- ================= SHEETS ================= -->
+  <!-- Villa detail -->
+  <div class="sheet sheet--full" id="sheetDetail" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel">
+      <div class="dhead" id="dhead">
+        <button type="button" class="iconbtn" data-close aria-label="Tutup"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+        <strong class="dhead__title" id="dheadTitle"></strong>
+        <button type="button" class="iconbtn favtoggle" id="dheadFav" aria-label="Favorit">
+          <svg class="ic ic-off" aria-hidden="true"><use href="#i-heart"/></svg><svg class="ic ic-on" aria-hidden="true"><use href="#i-heart-f"/></svg>
+        </button>
+      </div>
+      <div class="sheet__scroll" id="detailScroll"></div>
+      <div class="dbar" id="dbar"></div>
+    </div>
+  </div>
 
+  <!-- Favorites -->
+  <div class="sheet" id="sheetFav" role="dialog" aria-modal="true" aria-labelledby="favTitle" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel">
+      <div class="sheet__grab" data-drag></div>
+      <div class="sheet__head" data-drag>
+        <h2 class="sheet__title" id="favTitle" data-i18n="fav.title">Villa Favorit</h2>
+        <button type="button" class="iconbtn iconbtn--soft" data-close aria-label="Tutup"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="seg" id="favSeg" role="tablist" hidden>
+        <button type="button" role="tab" aria-selected="true" data-view="list" data-i18n="fav.list">Daftar</button>
+        <button type="button" role="tab" aria-selected="false" data-view="compare" data-i18n="fav.compare">Bandingkan</button>
+      </div>
+      <div class="sheet__body" id="favBody"></div>
+      <div class="sheet__foot" id="favFoot" hidden>
+        <button type="button" class="btn btn--wa btn--lg btn--block" id="favSendAll">
+          <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="fav.send_all">Tanya Semua via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
+  <!-- Filters -->
+  <div class="sheet" id="sheetFilter" role="dialog" aria-modal="true" aria-labelledby="filterTitle" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel">
+      <div class="sheet__grab" data-drag></div>
+      <div class="sheet__head" data-drag>
+        <h2 class="sheet__title" id="filterTitle" data-i18n="filter.title">Filter &amp; Urutkan</h2>
+        <button type="button" class="iconbtn iconbtn--soft" data-close aria-label="Tutup"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="sheet__body" id="filterBody"></div>
+      <div class="sheet__foot">
+        <button type="button" class="btn btn--ghost" id="filterReset" data-i18n="list.reset">Reset filter</button>
+        <button type="button" class="btn btn--navy btn--lg grow" id="filterApply"></button>
+      </div>
+    </div>
+  </div>
 
-
-
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>Hubungi kami</h3>
-                <p>Email: Villasepuncak@gmail.com</p>
-                <a href="https://wa.me/+6283185294060" target="_blank" style="color: white; text-decoration: none;">Telepon: 083185294060
-                </a>
+  <!-- Booking / availability -->
+  <div class="sheet" id="sheetBook" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel">
+      <div class="sheet__grab" data-drag></div>
+      <div class="sheet__head" data-drag>
+        <h2 class="sheet__title" id="bookTitle" data-i18n="book.title">Cek Ketersediaan</h2>
+        <button type="button" class="iconbtn iconbtn--soft" data-close aria-label="Tutup"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <form class="sheet__body" id="bookForm" novalidate>
+        <div class="book__villas" id="bookVillas"></div>
+        <label class="field">
+          <span data-i18n="book.checkin">Tanggal check-in</span>
+          <input class="input" type="date" name="checkin" id="bookCheckin">
+        </label>
+        <div class="field-row">
+          <div class="field">
+            <span data-i18n="book.nights">Jumlah malam</span>
+            <div class="stepper" data-stepper data-min="1" data-max="30">
+              <button type="button" data-step="-1" aria-label="-"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <input type="number" inputmode="numeric" name="nights" value="1" min="1" max="30" aria-label="Malam">
+              <button type="button" data-step="1" aria-label="+"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
             </div>
-            <div class="footer-section">
-                <h3>Follow Kami</h3>
-                <div class="social-icons">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/villasepuncak/" target="_blank"><i
-                            class="fab fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@villasepuncak?is_from_webapp=1&sender_device=pc" target="_blank"><i
-                            class="fab fa-tiktok"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                </div>
+          </div>
+          <div class="field">
+            <span data-i18n="book.guests">Jumlah tamu</span>
+            <div class="stepper" data-stepper data-min="0" data-max="500" data-smart>
+              <button type="button" data-step="-1" aria-label="-"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <input type="number" inputmode="numeric" name="guests" value="" min="0" max="500" placeholder="—" aria-label="Tamu">
+              <button type="button" data-step="1" aria-label="+"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
             </div>
+          </div>
         </div>
-        <div class="copyright">
-            &copy; 2025 Villa Sepuncak. All rights reserved.
-        </div>
-    </footer>
+        <p class="book__out" id="bookOut"></p>
+        <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span data-site="booking_note">Kami cek ketersediaan villa terlebih dahulu, lalu mengonfirmasi reservasi Anda.</span></p>
+        <button type="submit" class="btn btn--wa btn--lg btn--block btn--shine">
+          <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="book.send">Kirim ke WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
 
+  <!-- Photo viewer -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto" hidden>
+    <div class="lightbox__top">
+      <span class="lightbox__count" id="lbCount"></span>
+      <button type="button" class="iconbtn iconbtn--dark" data-close aria-label="Tutup"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="lightbox__track" id="lbTrack"></div>
+    <button type="button" class="lightbox__nav lightbox__nav--prev iconbtn iconbtn--dark" data-lb="-1" aria-label="Sebelumnya"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+    <button type="button" class="lightbox__nav lightbox__nav--next iconbtn iconbtn--dark" data-lb="1" aria-label="Berikutnya"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+  </div>
 
+  <!-- Language suggestion -->
+  <div class="langtip" id="langTip" role="status" hidden>
+    <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>
+    <p>View this site in <b>English</b>?</p>
+    <button type="button" class="btn btn--navy btn--sm" id="langTipYes">English</button>
+    <button type="button" class="iconbtn iconbtn--soft iconbtn--sm" id="langTipNo" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
 
-
-
-
-
-
-
-    <!-- Script for date picker -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
-
-
-
-
-
-    <!-- Supabase JS and initialization -->
-    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-    <script src="supabase-init.js"></script>
-
-    <script src="script.js"></script>
-
-
+  <div class="toasts" id="toasts" aria-live="polite"></div>
 </body>
-
 </html>

@@ -1,240 +1,233 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard</title>
-    <link rel="stylesheet" href="dashboard.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard — Villa Sepuncak</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1c34">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="dashboard.webmanifest">
+  <link rel="preconnect" href="https://icwwtbkxfxiejgbzvtzo.supabase.co" crossorigin>
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/sortablejs@1.15/Sortable.min.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/dashboard.js"></script>
 </head>
-
 <body>
-    <header class="dash-header">
-        <h1>Dashboard</h1>
-        <div class="dash-actions">
-            <button id="btn-new" class="btn primary"><i class="fa fa-plus"></i> Vila Baru</button>
-            <button id="btn-refresh" class="btn"><i class="fa fa-rotate"></i> Menyegarkan</button>
+  <!-- Top bar -->
+  <header class="top">
+    <img class="top__logo" id="topLogo" src="assets/img/logo-192.webp" alt="" width="36" height="36">
+    <div class="top__title">
+      <b>Dashboard</b>
+      <span class="save" id="saveState" data-state="idle">Siap</span>
+    </div>
+    <a class="btn btn--sm btn--line" href="index.html" target="_blank" rel="noopener">
+      <svg class="ic" aria-hidden="true"><use href="#i-external"/></svg><span>Lihat Website</span>
+    </a>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs" aria-label="Menu">
+    <button type="button" class="tab" data-tab="villas" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Villa</span></button>
+    <button type="button" class="tab" data-tab="home" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><span>Halaman Depan</span></button>
+    <button type="button" class="tab" data-tab="contact" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Kontak</span></button>
+  </nav>
+
+  <main class="main">
+    <!-- ============ VILLAS ============ -->
+    <section class="pane" id="pane-villas">
+      <div class="bar">
+        <button type="button" class="btn btn--primary btn--lg" id="addVilla"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Tambah Villa</button>
+        <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="vSearch" type="search" placeholder="Cari villa…" autocomplete="off"></label>
+      </div>
+      <p class="summary" id="vSummary"></p>
+      <p class="hint hint--box">
+        <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>Ketuk <b>Promo / Baru / Hot</b> atau tombol <b>Tampil</b> untuk mengubah langsung. Tahan <svg class="ic ic--inline" aria-hidden="true"><use href="#i-grip"/></svg> lalu geser untuk mengatur urutan di website.</span>
+      </p>
+      <ul class="vlist" id="vList">
+        <li class="vrow vrow--sk"></li><li class="vrow vrow--sk"></li><li class="vrow vrow--sk"></li>
+      </ul>
+      <p class="empty" id="vEmpty" hidden>Belum ada villa. Ketuk <b>Tambah Villa</b> untuk memulai.</p>
+    </section>
+
+    <!-- ============ HOMEPAGE ============ -->
+    <section class="pane" id="pane-home" hidden>
+      <div class="card">
+        <h2>Foto Slide Utama</h2>
+        <p class="hint">Foto besar di bagian paling atas website. Foto pertama tampil duluan. Tahan &amp; geser untuk mengatur urutan.</p>
+        <div class="photos" id="heroPhotos"></div>
+        <input type="file" id="heroFile" accept="image/*" multiple hidden>
+      </div>
+
+      <div class="card">
+        <h2>Teks Utama</h2>
+        <label class="field"><span>Judul besar</span><input class="input" data-set="hero_title" maxlength="90" placeholder="Liburan Lebih Indah Bersama Villa Sepuncak"></label>
+        <label class="field"><span>Kalimat di bawah judul</span><textarea class="input" data-set="hero_subtitle" rows="2" maxlength="220"></textarea></label>
+        <label class="field"><span>Teks kecil di atas judul</span><input class="input" data-set="hero_tagline" maxlength="80" placeholder="Lebih dari 150 villa pilihan menanti Anda"></label>
+        <label class="field"><span>Angka jumlah villa</span><input class="input input--short" data-set="villa_count" maxlength="10" placeholder="150+"></label>
+        <label class="field"><span>Catatan cek ketersediaan</span><textarea class="input" data-set="booking_note" rows="2" maxlength="220"></textarea></label>
+        <p class="hint"><svg class="ic ic--inline" aria-hidden="true"><use href="#i-globe"/></svg> Versi bahasa Inggris dibuat otomatis.</p>
+      </div>
+
+      <div class="card">
+        <h2>Ketentuan Booking</h2>
+        <p class="hint">Satu baris = satu poin. Tampil di setiap halaman villa.</p>
+        <textarea class="input" data-set="terms" rows="7"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Pertanyaan Umum (FAQ)</h2>
+        <div class="faq" id="faqEdit"></div>
+        <button type="button" class="btn btn--line btn--block" id="faqAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Tambah pertanyaan</button>
+      </div>
+
+      <div class="card">
+        <h2>Logo</h2>
+        <div class="logo-row">
+          <img class="logo-prev" id="logoPrev" src="assets/img/logo-192.webp" alt="Logo">
+          <button type="button" class="btn btn--line" id="logoBtn"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Ganti logo</button>
+          <input type="file" id="logoFile" accept="image/*" hidden>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="pane" id="pane-contact" hidden>
+      <div class="card">
+        <h2>WhatsApp</h2>
+        <p class="hint">Semua tombol booking di website mengirim pesan ke nomor ini.</p>
+        <div class="row-act">
+          <label class="field grow"><span>Nomor WhatsApp</span><input class="input" data-set="wa_number" inputmode="tel" placeholder="0831 8529 4060"></label>
+          <a class="btn btn--wa" id="waTest" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Tes</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Kontak &amp; Media Sosial</h2>
+        <label class="field"><span>Email</span><input class="input" data-set="email" type="email" inputmode="email" placeholder="nama@gmail.com"></label>
+        <label class="field"><span>Instagram</span><input class="input" data-set="instagram" data-social="instagram" placeholder="@villasepuncak"></label>
+        <label class="field"><span>TikTok</span><input class="input" data-set="tiktok" data-social="tiktok" placeholder="@villasepuncak"></label>
+        <label class="field"><span>Facebook</span><input class="input" data-set="facebook" data-social="facebook" placeholder="nama halaman / link"></label>
+        <p class="hint">Boleh tulis username saja (misal <b>@villasepuncak</b>), link dibuat otomatis. Kosongkan jika tidak dipakai.</p>
+      </div>
+      <div class="card">
+        <h2>Alamat</h2>
+        <label class="field"><span>Alamat / area</span><textarea class="input" data-set="address" rows="2"></textarea></label>
+        <label class="field"><span>Link Google Maps (opsional)</span><input class="input" data-set="maps_url" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/…"></label>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ VILLA EDITOR ============ -->
+  <div class="editor" id="editor" role="dialog" aria-modal="true" aria-labelledby="edTitle" hidden>
+    <header class="editor__top">
+      <button type="button" class="btn-icon" id="edBack" aria-label="Kembali"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+      <h2 id="edTitle">Edit Villa</h2>
+      <button type="button" class="btn btn--primary" id="edSaveTop">Simpan</button>
     </header>
 
-    <main class="dash-main">
-        <div class="top-tabs">
-            <button class="top-tab-btn active" data-top-tab="villas">Villas</button>
-            <button class="top-tab-btn" data-top-tab="logo">Logo</button>
-            <button class="top-tab-btn" data-top-tab="hero">Hero Images</button>
-        </div>
-        <section class="panel top-tab-section" id="tab-villas">
-            <div class="panel-header">
-                <h2>Villas</h2>
-                <div class="search-row">
-                    <input id="search" type="text" placeholder="Search by title/location..." />
-                </div>
-            </div>
-            <div class="table-wrap">
-                <table class="table row-scroll" id="villas-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Images</th>
-                            <th>Title</th>
-                            <th>Location</th>
-                            <th>Price</th>
-                            <th>Rating</th>
-                            <th>Featured</th>
-                            <th>Bookings</th>
-                            <th>Type</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-            <!-- Cards with tabs -->
-            <div class="cards-wrap">
-                <div class="tabs">
-                    <button class="tab-btn active" data-tab="all">Semwa Villas</button>
-                    <button class="tab-btn" data-tab="promoted">Promo Villa</button>
-                </div>
-                <div id="villas-cards" class="cards-scroller"></div>
-            </div>
-        </section>
+    <form class="editor__body" id="edForm" novalidate autocomplete="off">
+      <div class="draft" id="edDraft" hidden>
+        <span>Ada perubahan yang belum disimpan dari sebelumnya.</span>
+        <button type="button" class="btn btn--sm btn--primary" id="draftRestore">Pulihkan</button>
+        <button type="button" class="btn btn--sm btn--line" id="draftDrop">Buang</button>
+      </div>
 
-        <section class="panel">
-            <div class="panel-header">
-                <h2 id="form-title">Tambahkan Vila Baru</h2>
-            </div>
-            <form id="villa-form" class="form">
-                <input type="hidden" id="villa-id" />
-                <div class="grid-2">
-                    <div class="form-group">
-                        <label>Nama Villa</label>
-                        <input id="title" type="text" required />
-                    </div>
-                    <div class="form-group">
-                        <label>Lokasi</label>
-                        <input id="location" type="text" required />
-                    </div>
-                </div>
-                <div class="grid-4">
-                    <div class="form-group">
-                        <label>Harga</label>
-                        <input id="price" type="text" inputmode="numeric" pattern="[0-9,]*" required />
-                    </div>
-                    <div class="form-group">
-                        <label>Bintang (0-5)</label>
-                        <input id="rating" type="number" min="0" max="5" step="0.1" required />
-                    </div>
-                    <div class="form-group">
-                        <label>Bookings Bulan ini</label>
-                        <input id="bookingsThisMonth" type="number" min="0" step="1" />
-                    </div>
-                    <div class="form-group">
-                        <label>Tipe</label>
-                        <select id="type">
-                            <option value="resort">Dalam Resort</option>
-                            <option value="outside">Luar Resort</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="grid-4">
-                    <div class="form-group">
-                        <label>Kamar Tidur</label>
-                        <input id="bedrooms" type="number" min="0" step="1" />
-                    </div>
-                    <div class="form-group">
-                        <label>Kamar Mandi</label>
-                        <input id="bathrooms" type="number" min="0" step="1" />
-                    </div>
-                    <div class="form-group">
-                        <label>Brba Org Bisa Masuk</label>
-                        <input id="guests" type="number" min="0" step="1" />
-                    </div>
-                    <div class="form-group">
-                        <label>Kamar Ukuran</label>
-                        <input id="size" type="text" placeholder="e.g. 250 m²" />
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Deskripsi</label>
-                    <textarea id="description" rows="3"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Gambar Villa</label>
-                    <div id="images-previews" class="previews-grid"></div>
-                    <textarea id="images" rows="2" class="hidden" placeholder="https://..., https://..."></textarea>
-                </div>
-                <div class="form-group" style="margin-bottom: 30px;">
-                    <input id="image-files" type="file" accept="image/*" multiple />
-                </div>
-                <div class="grid-2">
-                    <div class="form-group">
-                        <label>Fitur (Dipisahkan Koma)</label>
-                        <input id="features" type="text" placeholder="Private Pool, Ocean View" />
-                    </div>
-                    <div class="form-group">
-                        <label>Fasilitas (Dipisahkan Koma)</label>
-                        <input id="amenities" type="text" placeholder="WiFi, Breakfast" />
-                    </div>
-                </div>
-                <div class="form-group inline">
-                    <label class="checkbox">
-                        <input id="isFeatured" type="checkbox" /> Promo
-                    </label>
-                    <label class="checkbox">
-                        <input id="isBaru" type="checkbox" /> Baru
-                    </label>
-                    <label class="checkbox">
-                        <input id="isHot" type="checkbox" /> Hot
-                    </label>
-                </div>
-                <div class="form-actions">
-                    <button type="submit" class="btn primary" id="btn-save"><i class="fa fa-save"></i> Save</button>
-                    <button type="button" class="btn" id="btn-cancel"><i class="fa fa-xmark"></i> Cancel</button>
-                    <button type="button" class="btn danger" id="btn-delete" style="display:none;"><i
-                            class="fa fa-trash"></i> Delete</button>
-                </div>
-            </form>
-        </section>
-    </main>
+      <section class="card">
+        <h3>Foto Villa <small>foto pertama = sampul</small></h3>
+        <div class="photos" id="edPhotos"></div>
+        <input type="file" id="edFile" accept="image/*" multiple hidden>
+        <p class="hint">Bisa pilih banyak foto sekaligus. Foto otomatis dikecilkan agar website cepat. Tahan &amp; geser untuk mengatur urutan, ketuk ★ untuk jadikan sampul.</p>
+      </section>
 
-    <!-- Logo Tab -->
-    <section class="panel top-tab-section hidden" id="tab-logo">
-        <div class="panel-header">
-            <h2>Website Logo</h2>
-        </div>
-        <div class="form" style="padding-top:8px;">
-            <div class="form-group">
-                <label>Current Logo</label>
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <img id="logo-preview" src="" alt="Logo Preview"
-                        style="width:96px; height:96px; object-fit:contain; background:#0e1420; border:1px solid var(--border); border-radius:8px;" />
-                    <div class="muted">Upload a new logo to replace the website logo.</div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Upload New Logo</label>
-                <input id="logo-file" type="file" accept="image/*" />
-            </div>
-        </div>
-    </section>
+      <section class="card">
+        <label class="field"><span>Nama villa <i>*</i></span><input class="input" name="title" required maxlength="80" placeholder="Contoh: Villa Adem"></label>
+        <label class="field"><span>Lokasi / alamat <i>*</i></span><input class="input" name="location" maxlength="160" placeholder="Contoh: Jl. Raya Puncak Km 83, Cisarua"></label>
+        <label class="field"><span>Link Google Maps <small>(opsional)</small></span><input class="input" name="maps_url" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/…"></label>
+      </section>
 
-    <!-- Hero Images Tab -->
-    <section class="panel top-tab-section hidden" id="tab-hero">
-        <div class="panel-header">
-            <h2>Hero Images</h2>
+      <section class="card">
+        <h3>Harga per malam</h3>
+        <div class="grid2">
+          <label class="field"><span>Harga <i>*</i></span><div class="money"><b>Rp</b><input class="input" name="price" inputmode="numeric" placeholder="4.000.000"></div></label>
+          <label class="field"><span>Harga weekend <small>(opsional)</small></span><div class="money"><b>Rp</b><input class="input" name="price_weekend" inputmode="numeric" placeholder="—"></div></label>
         </div>
-        <div class="form" style="padding-top:8px;">
-            <div class="form-group">
-                <label>Current Images</label>
-                <div id="hero-previews" class="previews-grid"></div>
-            </div>
-            <div class="form-group">
-                <label>Upload Images</label>
-                <input id="hero-files" type="file" accept="image/*" multiple />
-            </div>
-        </div>
-    </section>
+      </section>
 
-    <template id="row-template">
-        <tr>
-            <td class="col-id"></td>
-            <td class="col-images"></td>
-            <td class="col-title"></td>
-            <td class="col-location"></td>
-            <td class="col-price"></td>
-            <td class="col-rating"></td>
-            <td class="col-featured"></td>
-            <td class="col-bookings"></td>
-            <td class="col-type"></td>
-            <td class="col-actions">
-                <button class="btn small" data-action="edit"><i class="fa fa-pen"></i></button>
-                <button class="btn small danger" data-action="delete"><i class="fa fa-trash"></i></button>
-            </td>
-        </tr>
-    </template>
-
-    <!-- Auth overlay -->
-    <div id="auth-overlay" class="auth-overlay" style="display:none;">
-        <div class="auth-card">
-            <div class="auth-brand">
-                <i class="fa fa-shield"></i>
-            </div>
-            <h2>Administrator Access</h2>
-            <p class="muted">Enter your dashboard password to continue.</p>
-            <form id="auth-form" class="auth-form">
-                <input id="auth-password" type="password" placeholder="Password" autocomplete="current-password"
-                    required />
-                <button type="submit" class="btn primary" style="width:100%"><i class="fa fa-unlock"></i>
-                    Unlock</button>
-            </form>
-            <p id="auth-error" class="auth-error" style="display:none;">Incorrect password. Please try again.</p>
+      <section class="card">
+        <h3>Detail villa</h3>
+        <div class="field">
+          <span>Tipe</span>
+          <div class="seg" id="edType">
+            <button type="button" data-type="resort">Dalam Resort</button>
+            <button type="button" data-type="outside">Luar Resort</button>
+          </div>
         </div>
+        <div class="grid3">
+          <div class="field"><span>Kamar tidur</span><div class="stepper" data-name="bedrooms"><button type="button" data-step="-1" aria-label="Kurangi">−</button><input class="input" name="bedrooms" inputmode="numeric" value="0"><button type="button" data-step="1" aria-label="Tambah">+</button></div></div>
+          <div class="field"><span>Kamar mandi</span><div class="stepper" data-name="bathrooms"><button type="button" data-step="-1" aria-label="Kurangi">−</button><input class="input" name="bathrooms" inputmode="numeric" value="0"><button type="button" data-step="1" aria-label="Tambah">+</button></div></div>
+          <div class="field"><span>Kapasitas (orang)</span><div class="stepper" data-name="guests" data-big><button type="button" data-step="-1" aria-label="Kurangi">−</button><input class="input" name="guests" inputmode="numeric" value="0"><button type="button" data-step="1" aria-label="Tambah">+</button></div></div>
+        </div>
+        <div class="field">
+          <span>Rating bintang</span>
+          <div class="stars" id="edStars" role="radiogroup" aria-label="Rating">
+            <button type="button" data-star="1" aria-label="1 bintang">★</button><button type="button" data-star="2" aria-label="2 bintang">★</button><button type="button" data-star="3" aria-label="3 bintang">★</button><button type="button" data-star="4" aria-label="4 bintang">★</button><button type="button" data-star="5" aria-label="5 bintang">★</button>
+          </div>
+        </div>
+        <label class="field"><span>Luas <small>(opsional)</small></span><input class="input input--short" name="size" maxlength="30" placeholder="Contoh: 500 m²"></label>
+      </section>
+
+      <section class="card">
+        <h3>Label &amp; tampilan</h3>
+        <div class="flags" id="edFlags">
+          <button type="button" class="flag flag--promo" data-flag="isFeatured">Promo</button>
+          <button type="button" class="flag flag--new" data-flag="isBaru">Baru</button>
+          <button type="button" class="flag flag--hot" data-flag="isHot">Hot</button>
+        </div>
+        <label class="switch switch--row"><input type="checkbox" name="is_active" checked><span class="switch__ui"></span><span>Tampilkan villa ini di website</span></label>
+      </section>
+
+      <section class="card">
+        <h3>Fasilitas <small>ketuk untuk pilih</small></h3>
+        <div class="chips" id="edFacs"></div>
+        <div class="addfac">
+          <input class="input" id="facInput" maxlength="60" placeholder="Fasilitas lain, misal: Lapangan voli" enterkeyhint="done">
+          <button type="button" class="btn btn--line" id="facAdd">Tambah</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Deskripsi</h3>
+        <textarea class="input" name="description" rows="6" maxlength="3000" placeholder="Ceritakan keunggulan villa: suasana, pemandangan, cocok untuk acara apa…"></textarea>
+        <p class="hint"><svg class="ic ic--inline" aria-hidden="true"><use href="#i-globe"/></svg> Terjemahan bahasa Inggris dibuat otomatis saat disimpan.</p>
+      </section>
+
+      <section class="card card--danger" id="edDangerBox">
+        <button type="button" class="btn btn--danger btn--block" id="edDelete"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Hapus villa ini</button>
+      </section>
+    </form>
+
+    <footer class="editor__foot">
+      <button type="button" class="btn btn--primary btn--lg btn--block" id="edSave">Simpan Villa</button>
+    </footer>
+  </div>
+
+  <!-- Action menu -->
+  <div class="menu" id="menu" hidden>
+    <div class="menu__backdrop" data-menu-close></div>
+    <div class="menu__panel" role="menu">
+      <p class="menu__title" id="menuTitle"></p>
+      <button type="button" role="menuitem" data-act="edit"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Edit</button>
+      <button type="button" role="menuitem" data-act="top"><svg class="ic" aria-hidden="true"><use href="#i-arrow-u"/></svg>Pindah ke paling atas</button>
+      <button type="button" role="menuitem" data-act="duplicate"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Duplikat (buat villa mirip)</button>
+      <button type="button" role="menuitem" data-act="view"><svg class="ic" aria-hidden="true"><use href="#i-external"/></svg>Lihat di website</button>
+      <button type="button" role="menuitem" class="danger" data-act="delete"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Hapus</button>
+      <button type="button" class="menu__cancel" data-menu-close>Batal</button>
     </div>
+  </div>
 
-    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-    <script src="supabase-init.js"></script>
-    <script src="dashboard.js"></script>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
 </body>
-
 </html>
